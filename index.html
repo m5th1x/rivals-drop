@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://link-center.net https://discord.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://discord.com;">
+<title>Rivals Drops — Free Weapons</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0a12;--card:#16162a;--border:rgba(255,255,255,0.07);
+  --blue:#4f7ef8;--blue-glow:rgba(79,126,248,0.3);
+  --gold:#f5c842;--gold-glow:rgba(245,200,66,0.25);
+  --text:#f0f0ff;--muted:#7070a0;--green:#22d47a;--red:#f84f4f;
+  --font-head:'Baloo 2',cursive;--font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,126,248,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(79,126,248,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.orb1{width:400px;height:400px;background:rgba(79,126,248,0.12);top:-100px;left:-100px}
+.orb2{width:300px;height:300px;background:rgba(245,200,66,0.08);bottom:100px;right:-80px}
+.page{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 80px}
+.announce-bar{background:linear-gradient(90deg,#f5a623,#f5c842);color:#1a0e00;text-align:center;padding:10px 20px;font-weight:600;font-size:14px;display:none;position:relative;z-index:10}
+.announce-bar.show{display:block}
+.hero{padding:60px 0 40px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,126,248,0.1);border:1px solid rgba(79,126,248,0.3);border-radius:40px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.05;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 .accent{color:var(--gold);text-shadow:0 0 40px var(--gold-glow)}
+.hero-sub{color:var(--muted);font-size:16px;margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.6}
+.btn-hero{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-family:var(--font-body);font-size:16px;font-weight:700;padding:14px 36px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;box-shadow:0 0 30px var(--blue-glow);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent)}
+.btn-hero:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 50px var(--blue-glow)}
+.hero-meta{margin-top:16px;font-size:13px;color:var(--muted)}
+.hero-meta strong{color:var(--green)}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:8px 0 20px;display:flex;align-items:center;gap:12px}
+.section-label::before,.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.item-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden;animation:fadeUp .4s ease both}
+.item-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent)}
+.item-card:hover{transform:translateY(-4px);border-color:rgba(79,126,248,0.3);box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.item-rarity{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.item-img-wrap{aspect-ratio:1;background:linear-gradient(135deg,#1a1a30,#0f0f20);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden;position:relative}
+.item-img-wrap img{width:100%;height:100%;object-fit:contain;padding:12px}
+.item-img-wrap .placeholder-icon{font-size:3rem;opacity:.4}
+.soldout-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;border-radius:10px}
+.soldout-badge{background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.item-name{font-family:var(--font-head);font-size:17px;font-weight:800;text-align:center;margin-bottom:12px;flex:1;color:var(--text)}
+.btn-claim{display:block;width:100%;background:linear-gradient(135deg,#3d6ef0,#5a8bff);color:white;font-family:var(--font-body);font-size:13px;font-weight:700;padding:10px;border-radius:50px;border:none;cursor:pointer;text-align:center;text-decoration:none;transition:opacity .15s,transform .1s;box-shadow:0 4px 16px rgba(79,126,248,0.25)}
+.btn-claim:hover{opacity:.9;transform:scale(1.02)}
+.btn-claim.disabled{background:#2a2a40;color:var(--muted);cursor:not-allowed;box-shadow:none;pointer-events:none}
+
+/* ADMIN */
+#admin-panel{display:none;position:fixed;inset:0;z-index:1000;background:#080810;font-family:var(--font-body);overflow:hidden}
+#admin-panel.show{display:flex}
+#login-screen{width:100%;display:flex;align-items:center;justify-content:center;background:#080810}
+.login-box{background:#12121e;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:40px 36px;width:100%;max-width:400px;text-align:center}
+.login-box .big-icon{font-size:2.6rem;margin-bottom:12px;display:block}
+.login-box h2{font-family:var(--font-head);font-size:1.6rem;font-weight:800;margin-bottom:8px}
+.login-box p{color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.6}
+.login-box p strong{color:var(--text)}
+.token-input{width:100%;background:#0a0a14;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:var(--text);font-family:var(--font-body);font-size:22px;font-weight:800;letter-spacing:.3em;text-align:center;padding:14px 16px;margin-bottom:8px;outline:none;transition:border-color .2s}
+.token-input:focus{border-color:var(--blue)}
+.timer-bar-wrap{width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.timer-bar{height:100%;background:var(--blue);border-radius:2px;transition:width .5s linear}
+.btn-main{width:100%;background:var(--blue);color:#fff;font-family:var(--font-body);font-size:15px;font-weight:700;padding:13px;border-radius:10px;border:none;cursor:pointer;transition:opacity .15s;margin-top:4px}
+.btn-main:hover{opacity:.9}
+.btn-main:disabled{opacity:.4;cursor:not-allowed}
+.err{color:var(--red);font-size:13px;margin-top:12px;display:none;line-height:1.5}
+.err.show{display:block}
+.lockout-msg{color:var(--red);font-size:14px;font-weight:600;margin-top:12px;display:none}
+.back-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;margin-top:14px;padding:4px 8px;border-radius:6px;transition:color .2s;display:block;width:100%}
+.back-btn:hover{color:var(--text)}
+
+/* DASHBOARD */
+#dashboard{display:none;width:100%;height:100%;flex-direction:row}
+#dashboard.show{display:flex}
+.sidebar{width:220px;flex-shrink:0;background:#0d0d1a;border-right:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;padding:28px 16px;gap:4px}
+.sidebar-logo{font-family:var(--font-head);font-size:1.2rem;font-weight:900;margin-bottom:28px;padding:0 8px;color:var(--gold)}
+.sidebar-logo span{color:var(--blue)}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;text-align:left;width:100%;transition:background .15s,color .15s}
+.nav-btn:hover{background:rgba(255,255,255,0.05);color:var(--text)}
+.nav-btn.active{background:rgba(79,126,248,0.15);color:var(--blue)}
+.nav-btn .icon{font-size:16px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.dash-main{flex:1;overflow-y:auto;padding:32px 36px;background:#080810}
+.dash-section{display:none}
+.dash-section.active{display:block}
+.dash-title{font-family:var(--font-head);font-size:1.5rem;font-weight:800;margin-bottom:6px}
+.dash-sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+.session-warn{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.3);color:#f5a623;font-size:13px;padding:10px 16px;border-radius:10px;margin-bottom:16px;display:none}
+.session-warn.show{display:block}
+.announce-textarea{width:100%;background:#12121e;border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.6;padding:14px 16px;resize:vertical;min-height:80px;outline:none;transition:border-color .2s}
+.announce-textarea:focus{border-color:var(--blue)}
+.btn-save{margin-top:12px;background:var(--blue);color:#fff;font-family:var(--font-body);font-size:14px;font-weight:700;padding:10px 24px;border-radius:10px;border:none;cursor:pointer;transition:opacity .15s}
+.btn-save:hover{opacity:.85}
+.items-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.item-admin-card{background:#12121e;border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:16px}
+.preview{aspect-ratio:1;background:#0a0a18;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;position:relative;cursor:pointer;border:2px dashed rgba(255,255,255,0.08);transition:border-color .2s}
+.preview:hover{border-color:var(--blue)}
+.preview.dragover{border-color:var(--gold);background:rgba(245,200,66,0.05)}
+.preview img{width:100%;height:100%;object-fit:contain;padding:10px}
+.drop-hint{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+.drop-hint .di{font-size:1.8rem;margin-bottom:6px;display:block}
+.preview input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.admin-input{width:100%;background:#0a0a14;border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:14px;font-weight:600;padding:9px 12px;outline:none;transition:border-color .2s;margin-bottom:10px}
+.admin-input:focus{border-color:var(--blue)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between}
+.toggle-label{font-size:13px;color:var(--muted)}
+.toggle{position:relative;width:40px;height:22px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:rgba(255,255,255,0.1);border-radius:20px;transition:background .2s}
+.toggle input:checked+.toggle-track{background:var(--red)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s}
+.toggle input:checked~.toggle-thumb{transform:translateX(18px)}
+.img-warn{color:#f5a623;font-size:12px;margin-top:4px;display:none}
+.img-warn.show{display:block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e2035;border:1px solid rgba(79,126,248,0.3);color:var(--text);font-size:14px;font-weight:600;padding:12px 24px;border-radius:50px;z-index:9999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.error{border-color:rgba(248,79,79,0.4)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.sidebar{width:60px}.sidebar-logo,.nav-btn span:not(.icon){display:none}.dash-main{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="announce-bar" id="announceBar"></div>
+
+<div class="page">
+  <div class="hero">
+    <div class="hero-badge"><div class="dot"></div> Live Drops Active</div>
+    <h1>Get Your Free<br><span class="accent">Rivals Weapon</span></h1>
+    <p class="hero-sub">For Roblox players. Pick any item, complete a quick task, and unlock your drop instantly.</p>
+    <a href="https://link-center.net/5476892/8YEzkuJQb6ld" target="_blank" rel="noopener noreferrer" class="btn-hero">⚡ Claim Now</a>
+    <div class="hero-meta" style="margin-top:14px;"><strong id="claimCount">1,250</strong> players claimed today</div>
+  </div>
+  <div class="section-label">Available Drops</div>
+  <div class="grid" id="itemGrid"></div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div id="login-screen">
+
+    <!-- Step 1: Request token -->
+    <div class="login-box" id="boxGenerate">
+      <span class="big-icon">🔐</span>
+      <h2>Owner Panel</h2>
+      <p>Press the button below. A <strong>one-time 6-digit token</strong> will be sent to your Discord. No password is stored anywhere in this site.</p>
+      <button class="btn-main" id="btnGen" onclick="generateToken()">📨 Send Token to Discord</button>
+      <div class="err" id="genErr"></div>
+      <div class="lockout-msg" id="lockMsg">🔒 Locked out. Try again in <span id="lockTimer">60</span>s</div>
+    </div>
+
+    <!-- Step 2: Enter token -->
+    <div class="login-box" id="boxToken" style="display:none">
+      <span class="big-icon">💬</span>
+      <h2>Enter Your Token</h2>
+      <p>Check your Discord — a 6-digit code was just sent. Enter it below before it expires.</p>
+      <input class="token-input" type="text" id="tokenInput" placeholder="──────" maxlength="6" autocomplete="off" inputmode="numeric">
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
+      <button class="btn-main" onclick="verifyToken()">✅ Verify &amp; Enter</button>
+      <div class="err" id="tokenErr"></div>
+      <button class="back-btn" onclick="backToGenerate()">↩ Send a new token</button>
+    </div>
+
+  </div>
+
+  <div id="dashboard">
+    <div class="sidebar">
+      <div class="sidebar-logo">Ri<span>VA</span>Ls</div>
+      <button class="nav-btn active" onclick="switchTab('items',this)"><span class="icon">🎁</span> <span>Items</span></button>
+      <button class="nav-btn" onclick="switchTab('announce',this)"><span class="icon">📢</span> <span>Announcement</span></button>
+      <div class="sidebar-bottom">
+        <button class="nav-btn" onclick="viewSite()"><span class="icon">🌐</span> <span>View Site</span></button>
+        <button class="nav-btn" onclick="doLogout()"><span class="icon">🚪</span> <span>Logout</span></button>
+      </div>
+    </div>
+    <div class="dash-main">
+      <div class="session-warn" id="sessionWarn">⚠️ Session expiring soon — save your work.</div>
+      <div class="dash-section active" id="tab-items">
+        <div class="dash-title">Manage Items</div>
+        <div class="dash-sub">Rename items, drag & drop photos, toggle sold out. Max image: 2MB.</div>
+        <div class="items-admin-grid" id="adminGrid"></div>
+        <button class="btn-save" style="margin-top:20px" onclick="saveAll()">💾 Save All Changes</button>
+      </div>
+      <div class="dash-section" id="tab-announce">
+        <div class="dash-title">Announcement Banner</div>
+        <div class="dash-sub">Shows at the top of the site. Leave blank to hide.</div>
+        <textarea class="announce-textarea" id="annInput" placeholder="🔥 New weapons added! Claim yours now." maxlength="200"></textarea><br>
+        <button class="btn-save" onclick="saveAnn()">💾 Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+//  ▼▼▼  PASTE YOUR DISCORD WEBHOOK URL BELOW  ▼▼▼
+// ================================================================
+const WEBHOOK = 'https://discord.com/api/webhooks/1499950460629422194/tU2zONoK9x2A9MK23zbu29aYYYptGLKzpsn4RhFIq9txMk56mtMKNgXjHExLcm_xSzHV';
+// ================================================================
+//  ▲▲▲  THAT IS THE ONLY LINE YOU NEED TO CHANGE  ▲▲▲
+// ================================================================
+
+const MAX_IMG   = 2 * 1024 * 1024;   // 2 MB
+const SESS_MS   = 30 * 60 * 1000;    // 30 min session
+const TOK_MS    = 120 * 1000;        // 2 min token
+const MAX_FAIL  = 5;
+const LOCK_SECS = 60;
+
+let token = null, tokExpiry = 0, tokInt = null;
+let sessActive = false, sessExpiry = 0, sessInt = null;
+let lockInt = null;
+
+// Persistent lockout via sessionStorage (survives refresh, not new tab)
+const getLock = () => { try { return JSON.parse(sessionStorage.getItem('rvl_lk')||'{"n":0,"u":0}'); } catch { return {n:0,u:0}; } };
+const setLock = o => sessionStorage.setItem('rvl_lk', JSON.stringify(o));
+
+// XSS-safe escape
+const esc = s => { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; };
+
+// ── DEFAULT ITEMS ──────────────────────────────────────────────
+const DEFAULTS = [
+  {id:1, name:'Keyblade',    e:'⚔️', out:false, img:null},
+  {id:2, name:'Keyshot',     e:'🏹', out:false, img:null},
+  {id:3, name:'Grappler',    e:'🪝', out:false, img:null},
+  {id:4, name:'Skin Case 3', e:'📦', out:false, img:null},
+  {id:5, name:'1100 Keys',   e:'🔑', out:false, img:null},
+  {id:6, name:'Caladbolg',   e:'🗡️', out:false, img:null},
+  {id:7, name:'Keynais',     e:'🔪', out:false, img:null},
+  {id:8, name:'Key Spray',   e:'💛', out:false, img:null},
+  {id:9, name:'Karambit',    e:'🌙', out:false, img:null},
+  {id:10,name:'Balisong',    e:'🦋', out:false, img:null},
+];
+const loadItems = () => { try { const s=localStorage.getItem('rvl_items'); return s?JSON.parse(s):DEFAULTS; } catch { return DEFAULTS; } };
+const saveItems = d => { try { localStorage.setItem('rvl_items', JSON.stringify(d)); } catch { toast('❌ Storage full — reduce image sizes', 1); } };
+const loadAnn   = () => localStorage.getItem('rvl_ann') || '';
+
+let items = loadItems();
+
+// ── RENDER SITE ────────────────────────────────────────────────
+function renderSite() {
+  document.getElementById('itemGrid').innerHTML = items.map((it,i) => `
+    <div class="item-card" style="animation-delay:${i*.05}s">
+      <div class="item-rarity">Rivals Drop</div>
+      <div class="item-img-wrap">
+        ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}">` : `<div class="placeholder-icon">${it.e}</div>`}
+        ${it.out ? `<div class="soldout-overlay"><div class="soldout-badge">Sold Out</div></div>` : ''}
+      </div>
+      <div class="item-name">${esc(it.name)}</div>
+      ${it.out
+        ? `<button class="btn-claim disabled">Sold Out</button>`
+        : `<a href="https://link-center.net/5476892/8YEzkuJQb6ld" target="_blank" rel="noopener noreferrer" class="btn-claim">Claim</a>`}
+    </div>`).join('');
+  const ann = loadAnn();
+  const bar = document.getElementById('announceBar');
+  bar.textContent = ann.trim() ? '📣 ' + ann : '';
+  bar.className = 'announce-bar' + (ann.trim() ? ' show' : '');
+  document.getElementById('claimCount').textContent = (1200 + Math.floor(Math.random()*200)).toLocaleString();
+}
+
+// ── GENERATE TOKEN ─────────────────────────────────────────────
+function rndToken() {
+  const a = new Uint32Array(1);
+  crypto.getRandomValues(a);
+  return String(100000 + (a[0] % 900000));
+}
+
+async function generateToken() {
+  const lk = getLock();
+  if (Date.now() < lk.u) return;
+
+  const btn = document.getElementById('btnGen');
+  const err = document.getElementById('genErr');
+  btn.disabled = true;
+  btn.textContent = '⏳ Sending...';
+  err.classList.remove('show');
+
+  token     = rndToken();
+  tokExpiry = Date.now() + TOK_MS;
+
+  try {
+    const r = await fetch(WEBHOOK, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        embeds: [{
+          title: '🔐 Rivals Admin Login',
+          description: `Your one-time token:\n\n# \`${token}\`\n\n⏱ Expires in **2 minutes**\n⚠️ Do not share this with anyone.`,
+          color: 0x4f7ef8,
+          footer: { text: 'Rivals Drops • ' + new Date().toLocaleTimeString() }
+        }]
+      })
+    });
+    if (!r.ok) throw new Error();
+    document.getElementById('boxGenerate').style.display = 'none';
+    document.getElementById('boxToken').style.display    = 'block';
+    document.getElementById('tokenInput').value = '';
+    document.getElementById('tokenInput').focus();
+    document.getElementById('tokenErr').classList.remove('show');
+    startTokCountdown();
+  } catch {
+    token = null;
+    err.textContent = '❌ Failed to send — check your webhook URL in the script.';
+    err.classList.add('show');
+  }
+  btn.disabled = false;
+  btn.textContent = '📨 Send Token to Discord';
+}
+
+function startTokCountdown() {
+  clearInterval(tokInt);
+  const bar = document.getElementById('timerBar');
+  tokInt = setInterval(() => {
+    const rem  = tokExpiry - Date.now();
+    const pct  = Math.max(0, (rem / TOK_MS) * 100);
+    bar.style.width = pct + '%';
+    bar.style.background = pct > 40 ? 'var(--blue)' : pct > 15 ? '#f5a623' : 'var(--red)';
+    if (rem <= 0) {
+      clearInterval(tokInt);
+      token = null;
+      backToGenerate();
+      toast('⏱ Token expired — send a new one', 1);
+    }
+  }, 200);
+}
+
+function backToGenerate() {
+  clearInterval(tokInt);
+  token = null;
+  document.getElementById('boxToken').style.display    = 'none';
+  document.getElementById('boxGenerate').style.display = 'block';
+  document.getElementById('tokenInput').value = '';
+  document.getElementById('tokenErr').classList.remove('show');
+}
+
+// ── VERIFY TOKEN ───────────────────────────────────────────────
+function verifyToken() {
+  const lk  = getLock();
+  if (Date.now() < lk.u) return;
+
+  const val = document.getElementById('tokenInput').value.trim();
+  const err = document.getElementById('tokenErr');
+
+  if (!token || Date.now() > tokExpiry) {
+    err.textContent = 'Token expired. Go back and send a new one.';
+    err.classList.add('show');
+    return;
+  }
+
+  if (val === token) {
+    token = null;
+    clearInterval(tokInt);
+    setLock({n:0, u:0});
+    sessActive = true;
+    err.classList.remove('show');
+    openDash();
+  } else {
+    lk.n++;
+    setLock(lk);
+    const left = MAX_FAIL - lk.n;
+    err.textContent = left > 0 ? `Wrong token. ${left} attempt(s) left.` : 'Too many wrong attempts.';
+    err.classList.add('show');
+    if (lk.n >= MAX_FAIL) {
+      const until = Date.now() + LOCK_SECS * 1000;
+      setLock({n:0, u:until});
+      token = null;
+      clearInterval(tokInt);
+      backToGenerate();
+      startLockCountdown(until);
+    }
+  }
+}
+
+function startLockCountdown(until) {
+  const msg = document.getElementById('lockMsg');
+  const btn = document.getElementById('btnGen');
+  msg.style.display = 'block';
+  btn.disabled = true;
+  clearInterval(lockInt);
+  lockInt = setInterval(() => {
+    const s = Math.ceil((until - Date.now()) / 1000);
+    document.getElementById('lockTimer').textContent = Math.max(0, s);
+    if (s <= 0) { clearInterval(lockInt); msg.style.display='none'; btn.disabled=false; }
+  }, 500);
+}
+
+// ── ADMIN OPEN / DASH / LOGOUT ─────────────────────────────────
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('show');
+  if (sessActive && Date.now() < sessExpiry) openDash();
+  else { sessActive=false; backToGenerate(); document.getElementById('login-screen').style.display='flex'; document.getElementById('dashboard').classList.remove('show'); }
+}
+function openDash() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('dashboard').classList.add('show');
+  renderAdminGrid();
+  startSessTimer();
+}
+function viewSite() { document.getElementById('admin-panel').classList.remove('show'); }
+function doLogout() {
+  sessActive = false;
+  clearInterval(sessInt);
+  document.getElementById('sessionWarn').classList.remove('show');
+  document.getElementById('admin-panel').classList.remove('show');
+  document.getElementById('dashboard').classList.remove('show');
+  backToGenerate();
+  document.getElementById('login-screen').style.display = 'flex';
+}
+function startSessTimer() {
+  sessExpiry = Date.now() + SESS_MS;
+  clearInterval(sessInt);
+  sessInt = setInterval(() => {
+    const rem = sessExpiry - Date.now();
+    if (rem <= 0) { clearInterval(sessInt); doLogout(); toast('⏱ Session expired',1); }
+    else if (rem < 2*60*1000) document.getElementById('sessionWarn').classList.add('show');
+  }, 10000);
+}
+
+// ── ADMIN GRID ─────────────────────────────────────────────────
+function renderAdminGrid() {
+  document.getElementById('adminGrid').innerHTML = items.map(it => `
+    <div class="item-admin-card">
+      <div class="preview" id="p${it.id}" ondragover="dOver(event,${it.id})" ondragleave="dLeave(event,${it.id})" ondrop="dDrop(event,${it.id})">
+        ${it.img ? `<img src="${esc(it.img)}" alt="">` : `<div class="drop-hint"><span class="di">🖼️</span>Drag & drop image<br><small style="opacity:.6">or click to browse</small></div>`}
+        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="filePick(event,${it.id})">
+      </div>
+      <div class="img-warn" id="iw${it.id}">⚠️ Max 2MB</div>
+      <input class="admin-input" type="text" value="${esc(it.name)}" id="n${it.id}" maxlength="40" placeholder="Item name">
+      <div class="toggle-row">
+        <span class="toggle-label">Sold Out</span>
+        <label class="toggle"><input type="checkbox" id="s${it.id}" ${it.out?'checked':''}><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>
+    </div>`).join('');
+  document.getElementById('annInput').value = loadAnn();
+}
+
+function dOver(e,id){e.preventDefault();document.getElementById('p'+id).classList.add('dragover')}
+function dLeave(e,id){document.getElementById('p'+id).classList.remove('dragover')}
+function dDrop(e,id){e.preventDefault();document.getElementById('p'+id).classList.remove('dragover');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))procImg(f,id);else toast('⚠️ Drop an image file',1)}
+function filePick(e,id){const f=e.target.files[0];if(f)procImg(f,id)}
+function procImg(file,id){
+  if(file.size>MAX_IMG){document.getElementById('iw'+id).classList.add('show');toast('❌ Too large — max 2MB',1);return}
+  document.getElementById('iw'+id).classList.remove('show');
+  const r=new FileReader();
+  r.onload=ev=>{
+    const url=ev.target.result;
+    const it=items.find(x=>x.id===id);
+    if(it)it.img=url;
+    const p=document.getElementById('p'+id);
+    p.innerHTML=`<img src="${esc(url)}" alt=""><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="filePick(event,${id})">`;
+    toast('📸 Image set — click Save to apply');
+  };
+  r.readAsDataURL(file);
+}
+
+function saveAll(){
+  items.forEach(it=>{
+    const n=document.getElementById('n'+it.id);
+    const s=document.getElementById('s'+it.id);
+    if(n)it.name=n.value.trim()||it.name;
+    if(s)it.out=s.checked;
+  });
+  saveItems(items);
+  renderSite();
+  toast('✅ All changes saved!');
+}
+function saveAnn(){
+  const v=document.getElementById('annInput').value.slice(0,200);
+  localStorage.setItem('rvl_ann',v);
+  renderSite();
+  toast('📢 Announcement saved!');
+}
+function switchTab(name,btn){
+  document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── KEYBOARD ───────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key==='A') { e.preventDefault(); openAdmin(); }
+  if (e.key==='Enter') {
+    const p=document.getElementById('admin-panel');
+    const b=document.getElementById('boxToken');
+    if(p.classList.contains('show') && b.style.display!=='none') verifyToken();
+  }
+});
+
+// Check lockout on load
+window.addEventListener('load', () => {
+  const lk=getLock();
+  if(Date.now()<lk.u) startLockCountdown(lk.u);
+});
+
+// ── TOAST ──────────────────────────────────────────────────────
+function toast(msg, isErr) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(isErr?' error':'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+renderSite();
+</script>
+</body>
+</html>
